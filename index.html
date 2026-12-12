@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Akshaya Karnan | Electrical Engineer</title>
+<meta name="claude:search" content="Personal portfolio of Akshaya Karnan, an Electrical and Electronics Engineering student in Chennai working on motor control, embedded systems and TinyML. Projects appear on a multimeter and oscilloscope bench with a live waveform generator. Bold red, blue and yellow, neo-brutalist lab-bench look.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--R:#E3201B;--B:#1B4DE0;--Y:#FFD400;--paper:#fff;--ink:#111;--grid:rgba(27,77,224,.13);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#15161c;--ink:#fff;--grid:rgba(255,212,0,.1)}}
+:root[data-theme="dark"]{--paper:#15161c;--ink:#fff;--grid:rgba(255,212,0,.1)}
+*{box-sizing:border-box}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 120px);scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 'Space Mono',ui-monospace,monospace}
+h1,h2,h3{font-family:'Archivo Black',Impact,sans-serif;font-weight:400;line-height:.95;margin:0}
+h2{font-size:clamp(34px,6.5vw,68px);margin-bottom:30px}
+a{color:inherit}
+:focus-visible{outline:4px solid var(--R);outline-offset:3px}
+nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);z-index:15;width:max-content;max-width:96vw;display:flex;align-items:center;gap:12px;padding:5px 12px 5px 6px;background:#fff;color:#111;border:3px solid #111;border-radius:40px;box-shadow:5px 5px 0 #111}
+#srm{width:52px;height:52px;flex:none}
+#srm .yoke{fill:none;stroke:#111;stroke-width:5}
+#srm .st{fill:#fff;stroke:#111;stroke-width:2}
+#srm[data-ph="0"] .p0,#srm[data-ph="0"]~.rail a.on{background:var(--R);fill:var(--R);color:#fff}
+#srm[data-ph="1"] .p1,#srm[data-ph="1"]~.rail a.on{background:var(--Y);fill:var(--Y);color:#111}
+#srm[data-ph="2"] .p2,#srm[data-ph="2"]~.rail a.on{background:var(--B);fill:var(--B);color:#fff}
+#rot{fill:#111;transform-origin:32px 32px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.rail{display:flex;gap:2px}
+.rail a{text-decoration:none;font-size:12px;font-weight:700;padding:5px 8px;border-radius:20px}
+.rail a:hover{box-shadow:inset 0 0 0 2px #111}
+#menu{display:none}
+@media (max-width:999px){nav{width:min(340px,94vw);flex-wrap:wrap;border-radius:32px}
+#menu{display:flex;flex:1;justify-content:space-between;align-items:center;background:none;border:0;color:#111;font:400 17px 'Archivo Black',sans-serif;cursor:pointer}
+#menu i{font:700 12px 'Space Mono',monospace;font-style:normal;border:2px solid #111;border-radius:20px;padding:2px 10px}
+.rail{display:none;flex-basis:100%;grid-template-columns:1fr 1fr;padding:4px 0 6px}
+nav.open .rail{display:grid}}
+@media (prefers-reduced-motion:reduce){#rot{transition:none}}
+#top{padding-top:120px}
+.band{padding:76px 6vw;border-bottom:4px solid #111;position:relative;overflow:hidden}
+.wrap{max-width:1100px;margin:auto;position:relative;z-index:1}
+.y{background:var(--Y);color:#111}.b{background:var(--B);color:#fff}.r{background:var(--R);color:#fff}
+.g{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.box{border:4px solid #111;box-shadow:8px 8px 0 #111;background:var(--paper);color:var(--ink);padding:20px}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+h1{font-size:clamp(46px,9vw,118px);letter-spacing:-.02em}
+h1 span{display:inline-block;color:#fff;background:var(--R);border:4px solid #111;box-shadow:8px 8px 0 #111;padding:0 .12em;transform:rotate(-2deg);margin-top:.1em}
+.lede{font-size:17px;max-width:46ch;margin:26px 0}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border:4px solid #111;box-shadow:5px 5px 0 #111;padding:10px 18px;background:var(--B);color:#fff;margin:0 10px 12px 0;transition:transform .1s,box-shadow .1s}
+.btn.w{background:#fff;color:#111}.btn:hover{transform:translate(3px,3px);box-shadow:2px 2px 0 #111}
+.dev{background:#2b2b30;border:4px solid #111;box-shadow:10px 10px 0 #111;padding:16px;color:#fff;border-radius:6px}
+.dev .top{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:10px}
+.dev .top i{font-style:normal;color:var(--Y)}
+canvas{display:block;width:100%;background:#000;border:4px solid #111;border-radius:4px}
+.hero canvas{height:260px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.ctl button,.ctl label{font:700 12px 'Space Mono',monospace}
+.ctl button{border:3px solid #111;background:#fff;color:#111;padding:6px 10px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--Y);box-shadow:inset 0 -4px 0 var(--R)}
+.ctl input{accent-color:var(--R);width:130px}
+.read{margin-top:12px;font-weight:700;font-size:13px;color:var(--Y);display:flex;gap:16px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:22px;margin-top:56px}
+.stat b{display:block;font:400 clamp(34px,5vw,52px)/1 'Archivo Black',sans-serif}
+.stat span{font-size:13px;font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.two p{margin:0 0 14px}
+.big{font:400 clamp(60px,10vw,110px)/1 'Archivo Black',sans-serif;color:var(--R)}
+.bench{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start}
+.sel{display:flex;flex-direction:column;gap:10px}
+.sel button{font:700 14px 'Space Mono',monospace;text-align:left;padding:11px 14px;border:4px solid #111;background:#fff;color:#111;cursor:pointer;box-shadow:4px 4px 0 #111;display:flex;gap:10px;align-items:center}
+.sel button::before{content:"";width:14px;height:14px;border-radius:50%;border:3px solid #111;background:var(--c);flex:none}
+.sel button[aria-pressed=true]{background:var(--Y);transform:translate(4px,4px);box-shadow:none}
+.dmm{background:var(--Y);color:#111;border:4px solid #111;box-shadow:10px 10px 0 #111;border-radius:22px;padding:22px}
+.lcd{background:#f4f1c6;border:4px solid #111;border-radius:8px;padding:14px 18px;box-shadow:inset 4px 4px 0 rgba(0,0,0,.18)}
+.lcd small{font-weight:700;font-size:12px;display:block}
+.lcd .v{font:700 clamp(54px,11vw,104px)/1 'Space Mono',monospace;letter-spacing:-.04em;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.lcd .v em{font-style:normal;font-size:clamp(16px,2.4vw,26px);letter-spacing:0}
+.dmm canvas{height:150px;margin-top:16px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px}
+.knob{width:92px;height:92px;border-radius:50%;background:var(--R);border:4px solid #111;position:relative;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1);flex:none;padding:0}
+.knob::after{content:"";position:absolute;left:50%;top:5px;width:10px;height:34px;margin-left:-5px;background:#fff;border:3px solid #111}
+.jacks{display:flex;gap:14px}.jacks i{width:40px;height:40px;border-radius:50%;border:4px solid #111;background:#111;box-shadow:inset 0 0 0 7px var(--c)}
+.det{margin-top:34px}
+.det h3{font-size:clamp(24px,3.6vw,38px);margin-bottom:8px}
+.tag{display:inline-block;background:var(--R);color:#fff;font-weight:700;font-size:12px;padding:3px 10px;border:3px solid #111;margin-bottom:12px}
+.det ul,.card ul{margin:0;padding-left:20px}.det li,.card li{margin:7px 0}
+.trace{position:relative;margin-left:22px;padding-left:44px;border-left:8px solid var(--B)}
+.job{position:relative;margin-bottom:34px}
+.job::before{content:"";position:absolute;left:-64px;top:14px;width:34px;height:34px;border-radius:50%;background:var(--Y);border:6px solid #111;box-shadow:0 0 0 6px var(--B)}
+.job:nth-child(2)::before{background:var(--R)}.job:nth-child(3)::before{background:var(--B)}
+.job h3{font-size:clamp(20px,3vw,30px);margin-bottom:4px}
+.job .d{font-weight:700;color:var(--R);margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.grp{margin-bottom:26px}.grp h3{font-size:24px;margin-bottom:12px}
+.chips span{background:#fff;color:#111;font-weight:700;font-size:13px;border:3px solid #111;padding:5px 12px;box-shadow:3px 3px 0 #111}
+.chips span:nth-child(3n+1){border-bottom:9px solid var(--R)}.chips span:nth-child(3n+2){border-bottom:9px solid var(--B)}.chips span:nth-child(3n){border-bottom:9px solid var(--Y)}
+.k{display:inline-block;font-size:12px;font-weight:700;background:#111;color:#fff;padding:2px 10px}
+.cardsg{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:28px}
+.dsc,.brk{border:4px solid #111;box-shadow:8px 8px 0 #111;background:var(--paper);color:var(--ink);padding:18px;transition:background .2s}
+.dsc.on.r{background:var(--R);color:#fff}.dsc.on.b{background:var(--B);color:#fff}
+.dsc h3{font-size:22px;margin:12px 0}
+.dsc dl{margin:0;display:grid;grid-template-columns:62px 1fr;gap:4px 10px;font-size:13px}.dsc dt{font-weight:700;opacity:.75}.dsc dd{margin:0}
+.dh{display:flex;justify-content:space-between;align-items:center}
+.lamp{width:44px;height:44px;border-radius:50%;border:4px solid #111;background:#cfcfcf;cursor:pointer;padding:0;transition:background .2s,box-shadow .2s}
+.on .lamp{background:var(--Y);box-shadow:0 0 0 6px rgba(255,212,0,.45),0 0 26px 10px #FFD400}
+.hint{font-weight:700;margin:-14px 0 26px}.hint .btn{margin:0 0 0 10px;padding:4px 12px;cursor:pointer;font:700 13px 'Space Mono',monospace}
+.term{background:#0b0b0e;color:#fff;border:4px solid #111;box-shadow:10px 10px 0 #111;padding:0}
+.tb{display:flex;justify-content:space-between;align-items:center;background:var(--Y);color:#111;font-weight:700;font-size:13px;padding:8px 14px;border-bottom:4px solid #111}
+.tb .btn{margin:0;padding:2px 12px;box-shadow:3px 3px 0 #111;cursor:pointer;font:700 13px 'Space Mono',monospace}
+.term pre{margin:0;padding:18px;min-height:230px;white-space:pre-wrap;font:400 15px/1.7 'Space Mono',monospace}
+.tx{color:#FFD400}.rx{color:#7FA6FF}.cur::after{content:"_";animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.brk.on{background:var(--Y);color:#111}
+.rw{display:flex;gap:16px;align-items:flex-start}
+.sw{position:relative;flex:none;width:60px;height:116px;border:4px solid #111;background:#d6d6d6;padding:0;cursor:pointer;border-radius:8px}
+.sw i{position:absolute;left:4px;right:4px;bottom:4px;height:46px;background:var(--R);border:3px solid #111;border-radius:6px;transition:bottom .15s,background .15s}
+.sw[aria-checked=true] i{bottom:58px;background:var(--B)}
+.brk h3{font-size:21px;margin:8px 0 4px}.brk small{font-size:13px;font-weight:700}
+.bd{display:none;margin:14px 0 0;padding-top:10px;border-top:3px dashed #111;font-size:14px}.brk.on .bd{display:block}
+.mail{font:400 clamp(24px,5.4vw,60px)/1.05 'Archivo Black',sans-serif;word-break:break-all;display:inline-block;background:#fff;border:4px solid #111;box-shadow:8px 8px 0 #111;padding:10px 18px;text-decoration:none}
+#wp{position:fixed;inset:0;z-index:40;pointer-events:none;display:flex;align-items:center;justify-content:center;transform:translateX(-101%);background:var(--R) repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 2px,transparent 2px 6px)}
+#wt{font:400 clamp(48px,14vw,180px)/1 'Archivo Black',sans-serif;text-shadow:8px 8px 0 #111}
+@media (prefers-reduced-motion:no-preference){
+.js .rv{opacity:0;transform:translateY(50px) rotate(-1.5deg) scale(.95);transition:opacity .5s,transform .7s cubic-bezier(.2,1.3,.4,1),background .2s}
+.js .rv.in{opacity:1;transform:none;transition-delay:calc(var(--i,0)*90ms)}.js .rv.in.done{transition-delay:0s}}
+footer{background:#111;color:#fff;padding:22px 6vw;font-size:13px;font-weight:700}
+@media (max-width:820px){.hero,.two,.bench{grid-template-columns:1fr}.sel{flex-direction:row;flex-wrap:wrap}.band{padding:56px 5vw}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style></head>
+<body>
+<div id="wp" aria-hidden="true"><span id="wt"></span></div>
+<nav aria-label="Sections"><svg id="srm" viewBox="0 0 64 64" aria-hidden="true"><circle class="yoke" cx="32" cy="32" r="29"/><rect class="st p0" x="26" y="4" width="12" height="13" rx="2" transform="rotate(0 32 32)"/><rect class="st p1" x="26" y="4" width="12" height="13" rx="2" transform="rotate(60 32 32)"/><rect class="st p2" x="26" y="4" width="12" height="13" rx="2" transform="rotate(120 32 32)"/><rect class="st p0" x="26" y="4" width="12" height="13" rx="2" transform="rotate(180 32 32)"/><rect class="st p1" x="26" y="4" width="12" height="13" rx="2" transform="rotate(240 32 32)"/><rect class="st p2" x="26" y="4" width="12" height="13" rx="2" transform="rotate(300 32 32)"/><g id="rot"><rect x="27" y="17" width="10" height="17" rx="2" transform="rotate(0 32 32)"/><rect x="27" y="17" width="10" height="17" rx="2" transform="rotate(90 32 32)"/><rect x="27" y="17" width="10" height="17" rx="2" transform="rotate(180 32 32)"/><rect x="27" y="17" width="10" height="17" rx="2" transform="rotate(270 32 32)"/><circle cx="32" cy="32" r="9"/></g><circle cx="32" cy="32" r="3" fill="#fff"/></svg><button id="menu" aria-expanded="false" aria-controls="rail"><span id="now">Bench</span><i>Menu</i></button><div class="rail" id="rail"><a href="#top">Bench</a><a href="#about">About</a><a href="#projects">Projects</a><a href="#work">Experience</a><a href="#skills">Skills</a><a href="#trophies">Trophies</a><a href="#papers">Papers</a><a href="#leadership">Leadership</a><a href="#contact">Contact</a></div></nav>
+
+<header class="band y g" id="top"><div class="wrap">
+<div class="hero">
+<div>
+<h1>AKSHAYA <span>KARNAN</span></h1>
+<p class="lede">EEE undergrad in Chennai building embedded motor control and edge AI, from switched reluctance drives to TinyML that fits in 2 KB of RAM.</p>
+<a class="btn" href="#projects">Probe my projects</a><a class="btn w" href="#contact">Send a signal</a>
+</div>
+<div class="dev" aria-label="Interactive waveform generator">
+<div class="top"><span>SCOPE-AK 200</span><i id="rd1">SINE</i></div>
+<canvas id="c1" aria-hidden="true"></canvas>
+<div class="ctl" role="group" aria-label="Waveform">
+<button data-w="sine" aria-pressed="true">SINE</button><button data-w="sq" aria-pressed="false">SQUARE</button><button data-w="pwm" aria-pressed="false">PWM</button><button data-w="tri" aria-pressed="false">TRI</button>
+<label>FREQ <input id="fr" type="range" min="1" max="10" value="3"></label>
+</div>
+<div class="read"><span id="rd2">150 Hz</span><span>5.00 Vpp</span><span>CH1</span></div>
+</div>
+</div>
+<div class="stats">
+<div class="box stat"><b style="color:var(--R)">9.45</b><span>CGPA out of 10, LICET</span></div>
+<div class="box stat"><b style="color:var(--B)">3</b><span>internships since Dec 2025: Infintin, NIT Silchar, Premier Energies</span></div>
+<div class="box stat"><b style="color:var(--R)">2</b><span>SAE awards: Chairman's Special Category and Best Payload Design</span></div>
+<div class="box stat"><b style="color:var(--B)">4</b><span>leadership roles, including President of SHE Forum</span></div>
+</div>
+</div></header>
+
+<section class="band g" id="about"><div class="wrap two">
+<div><h2>Hello, world. Hello, volts.</h2>
+<p>I specialise in embedded motor control and edge AI. I built an on-device TinyML fault-detection system for collaborative robots that makes safety decisions with no network dependency.</p>
+<p>My experience spans electric two-wheeler powertrain integration, low-power converter development and IoT prototyping, using C, Python, MATLAB/Simulink and hardware-in-the-loop validation.</p></div>
+<div class="box"><div class="big">9.45</div>
+<h3 style="font-size:24px;margin:8px 0">B.E. Electrical and Electronics Engineering</h3>
+<p style="margin:0 0 14px">Loyola-ICAM College of Engineering and Technology (LICET), Chennai. 2023 to present.</p>
+<p style="margin:0"><b>HSC:</b> St. John's Public School, Medavakkam. 2021 to 2023. Overall 92%.</p></div>
+</div></section>
+
+<section class="band b" id="projects"><div class="wrap">
+<h2>The Bench</h2>
+<div class="bench">
+<div class="sel" id="sel" role="group" aria-label="Choose a project"></div>
+<div>
+<div class="dmm" aria-live="polite">
+<div class="lcd"><small id="lt">PROJECT</small><div class="v"><span id="lv">0</span><em id="lu"></em></div><small id="ls"></small></div>
+<canvas id="c2" aria-hidden="true"></canvas>
+<div class="row"><button class="knob" id="knob" aria-label="Turn dial to next project"></button><div class="jacks"><i style="--c:#E3201B"></i><i style="--c:#FFD400"></i><i style="--c:#1B4DE0"></i></div></div>
+</div>
+<div class="box det"><span class="tag" id="dt"></span><h3 id="dh"></h3><ul id="db"></ul></div>
+</div></div></div></section>
+
+<section class="band g" id="work"><div class="wrap">
+<h2>Experience, routed</h2>
+<div class="trace">
+<div class="job box"><h3>Embedded Intern, Infintin Mobility Solutions</h3><div class="d">June 2026 to present</div><ul><li>Researching a stable closed-loop control algorithm for a 3-phase switched reluctance motor (SRM). Research in progress.</li><li>Modeled the SRM and its commutation logic in Simulink/Simscape Electrical, and developing embedded drive and sensor firmware validated through hardware-in-the-loop (HIL) testing.</li></ul></div>
+<div class="job box"><h3>Summer Intern, NIT Silchar, Dept. of Electrical Engineering</h3><div class="d">June to July 2026</div><ul><li>Completed the Satyendra Nath Bose Summer Internship Program 2026 (1 June to 20 July) under mentor Vivekanandan S, learning the fundamentals of low-power converter development.</li></ul></div>
+<div class="job box"><h3>Solar Module Manufacturing Intern, Premier Energies Limited</h3><div class="d">Dec 2025 to Jan 2026</div><ul><li>Analyzed PV module manufacturing flow, quality-control checkpoints and production-line automation systems.</li></ul></div>
+</div></div></section>
+
+<section class="band r" id="skills"><div class="wrap">
+<h2>Component library</h2>
+<div class="grp"><h3>Programming</h3><div class="chips"><span>C</span><span>Python</span></div></div>
+<div class="grp"><h3>Embedded and control</h3><div class="chips"><span>Embedded Firmware</span><span>Motor Control</span><span>SRM</span><span>BLDC</span><span>Commutation</span><span>PI Control</span><span>PWM</span><span>HIL Testing</span><span>TinyML</span><span>Sensor Fusion</span><span>Low-Power Converters</span><span>STM32</span><span>ESP32</span><span>Arduino</span></div></div>
+<div class="grp"><h3>Design and simulation</h3><div class="chips"><span>MATLAB</span><span>Simulink</span><span>Simscape Electrical</span><span>LTspice</span><span>PCB Design</span><span>IoT</span><span>Blynk</span></div></div>
+</div></section>
+
+<section class="band y" id="trophies"><div class="wrap">
+<h2>Trophy datasheets</h2>
+<p class="hint">Press a lamp to energize a trophy.<button class="btn w" id="eall">Energize all</button></p>
+<div class="cardsg" id="ds"></div>
+</div></section>
+
+<section class="band g" id="papers"><div class="wrap">
+<h2>Papers on the wire</h2>
+<div class="term"><div class="tb"><span>UART | 115200 8N1</span><button class="btn w" id="rp">Resend</button></div><pre id="tp" aria-label="Serial log: two paper presentations, each acknowledged"></pre></div>
+</div></section>
+
+<section class="band b" id="leadership"><div class="wrap">
+<h2>Distribution board</h2>
+<p class="hint">Flip a breaker to energize a role.<button class="btn w" id="mall">Master switch</button></p>
+<div class="cardsg" id="pn"></div>
+</div></section>
+
+<section class="band g" id="certs"><div class="wrap">
+<h2>Certified and giving back</h2>
+<div class="grp"><h3>Certifications</h3><div class="chips"><span>NPTEL: Sensor Technologies: Physics, Fabrication, and Circuits</span><span>NPTEL: Electronic Systems Design: Hands-on Circuits and PCB Design with CAD Software</span><span>NPTEL: Introduction to Probability and Statistics (Silver)</span><span>SN Bose Summer Internship Program 2026, NIT Silchar</span></div></div>
+<div class="grp"><h3>Volunteering</h3><div class="chips"><span>Beach Cleanup Drive (Urbaser Sumeet)</span><span>Orphanage visit, Paavai Foundation</span><span>1930 Walkathon for Cyber Crime Awareness</span></div></div>
+</div></section>
+
+<section class="band y" id="contact"><div class="wrap">
+<h2>Close the circuit</h2>
+<a class="mail" href="mailto:akshayakarnan@gmail.com">akshayakarnan@gmail.com</a>
+<p style="margin:30px 0 0;font-weight:700">
+<a class="btn w" href="tel:+919360458064">+91 93604 58064</a><a class="btn" href="https://linkedin.com/in/akshayakarnan">linkedin.com/in/akshayakarnan</a><span class="btn w">Chennai, India</span></p>
+</div></section>
+<footer>&#169; 2026 Akshaya Karnan. Hand-wired in HTML.</footer>
+
+<script>
+const $=s=>document.querySelector(s),TAU=Math.PI*2,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const C=['#FFD400','#E3201B','#4C86FF'];
+function val(ty,p){p=((p%1)+1)%1;
+ const sq=q=>((q%1)+1)%1<.5?1:-1;
+ switch(ty){
+  case'sine':return[Math.sin(TAU*p)];
+  case'sq':return[sq(p)];
+  case'pwm':return[p<.25?1:-1];
+  case'tri':return[4*Math.abs(p-.5)-1];
+  case'spike':return[p<.08?Math.sin(p/.08*Math.PI)*1.6-.3:.12*Math.sin(TAU*p*14)-.3];
+  case'ramp':return[p<.85?-1+p*2.2:-1+(1-p)*13];
+  case'noise':return[.55*Math.sin(TAU*p)+.3*Math.sin(TAU*p*9+2)*Math.sin(TAU*p*3)];
+  case'steps':return[Math.floor(p*6)/2.5-1];
+  case'fuse':return[(sq(p)+sq(p*2.5))/2];
+  case'three':return[Math.sin(TAU*p),Math.sin(TAU*(p-1/3)),Math.sin(TAU*(p-2/3))];
+ }}
+function fit(c){const d=devicePixelRatio||1,w=c.clientWidth*d,h=c.clientHeight*d;if(c.width!==w||c.height!==h){c.width=w;c.height=h}return d}
+function draw(c,ty,f,t){const d=fit(c),x=c.getContext('2d'),w=c.width,h=c.height;
+ x.fillStyle='#000';x.fillRect(0,0,w,h);x.lineWidth=1;
+ for(let i=1;i<10;i++){x.strokeStyle=i==5?'rgba(255,255,255,.4)':'rgba(255,255,255,.13)';x.beginPath();x.moveTo(w/10*i,0);x.lineTo(w/10*i,h);x.stroke()}
+ for(let i=1;i<8;i++){x.strokeStyle=i==4?'rgba(255,255,255,.4)':'rgba(255,255,255,.13)';x.beginPath();x.moveTo(0,h/8*i);x.lineTo(w,h/8*i);x.stroke()}
+ const n=val(ty,0).length;
+ for(let k=0;k<n;k++){x.beginPath();x.strokeStyle=C[k];x.shadowColor=C[k];x.shadowBlur=10*d;x.lineWidth=3*d;
+  for(let px=0;px<=w;px+=2){const v=val(ty,px/w*f-t*.2)[k],y=h/2-v*h*.36;px?x.lineTo(px,y):x.moveTo(px,y)}
+  x.stroke()}
+ x.shadowBlur=0}
+const P=[
+{n:'MYOSA Cobot',c:'#E3201B',w:'spike',f:3,v:'98.3',u:'% ACCURACY',s:'8 ms inference | 2 KB peak RAM',h:'Distributed Smart Actuator System for Collaborative Robots',t:'IEEE MYOSA Contest 2025 | Shortlisted at Science Day Expo 2026, Anna University',b:['Decentralized control on MYOSA hardware: each actuator makes its own safety decisions.','On-device TinyML model detects faults and takes corrective action in real time, with no cloud or network round trip.','ESP32 firmware combines an IMU (MPU) based ML stall detector with a proximity-based stall check, giving two independent fault-detection paths.','Firmware kept lightweight by stripping Blynk and OLED code so it does not burden the motors.']},
+{n:'SAE E-Two-Wheeler',c:'#FFD400',w:'ramp',f:2,v:'48.0',u:'V DC PACK',s:'1 kW BLDC hub motor | 24 Ah LiFePO4',h:'SAE Electric Two-Wheeler Design Challenge',t:"Chairman's Special Category Award 2025",b:['Tested and assembled the powertrain, validating motor, controller and battery integration.','Verified against design calculations: 959.8 W required vs the 1 kW rating for 0 to 35 km/h in 3.2 s. Battery sized at 22.81 Ah for a 40 km design range.','Designed and built the auxiliary electrical system: a DC-DC converter powering headlight, indicators, brake light and horn, plus a wheel-mounted speedometer.','Analyzed vehicle layout and dynamics (60 kg kerb, 150 kg total) and their effect on ride behaviour.']},
+{n:'UrbanLung',c:'#1B4DE0',w:'noise',f:4,v:'0.0',u:'W FROM GRID',s:'Vertical axis wind turbine on traffic airflow',h:'UrbanLung: Traffic-Powered Air Purification System',t:'TNWISE 2026, Hosur',b:['Prototyped a self-powered roadside air purifier driven by a vertical axis wind turbine, sized and oriented for turbulent, multi-directional traffic airflow.','Arduino demo with PM2.5 sensors before and after the filter, and a laptop dashboard showing filtration efficiency % and an alarm threshold.','Presented under the theme "Urban Heat, Air and Environmental Mitigation".']},
+{n:'RC Weather Car',c:'#E3201B',w:'steps',f:3,v:'3rd',u:'PLACE',s:'Temperature | humidity | air quality, live',h:'IoT Weather Monitoring RC Car',t:'Toycathon Contest 2024',b:['Redesigned an RC car into an IoT environmental monitoring station.','Built a live Blynk telemetry dashboard for remote data visualization and monitoring.']},
+{n:'Pet Feeder',c:'#FFD400',w:'fuse',f:3,v:'FUSED',u:'SENSORS',s:'Enclosure for blind and deaf pets',h:'Automated Pet Feeder',t:'Pattarai Hackathon 2024',b:['Multi-sensor-fusion automated feeder with an accessibility-focused enclosure supporting blind and deaf pets.','Built end-to-end prototyping skills in microcontrollers and sensor fusion.']},
+{n:'SRM Motor Control',c:'#1B4DE0',w:'three',f:2,v:'3\u03A6',u:'SRM',s:'Simulink/Simscape Electrical | HIL testing',h:'Switched Reluctance Motor Control',t:'Research in progress | Infintin Mobility Solutions',b:['Researching a stable closed-loop control algorithm for a 3-phase switched reluctance motor.','Modeled the motor and its commutation logic in Simulink/Simscape Electrical.','Developing embedded drive and sensor firmware, validated through hardware-in-the-loop testing.']}];
+let wf='sine',fq=3,pi=0,tm=0;
+const sel=$('#sel');
+P.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.n;b.style.setProperty('--c',p.c);b.onclick=()=>pick(i);sel.append(b)});
+function pick(i){pi=i;const p=P[i];
+ [...sel.children].forEach((b,k)=>b.setAttribute('aria-pressed',k==i));
+ $('#lt').textContent='CH'+(i+1)+' | '+p.n.toUpperCase();$('#lv').textContent=p.v;$('#lu').textContent=p.u;$('#ls').textContent=p.s;
+ $('#dt').textContent=p.t;$('#dh').textContent=p.h;$('#db').innerHTML=p.b.map(x=>'<li>'+x+'</li>').join('');
+ $('#knob').style.transform='rotate('+(-125+i*50)+'deg)';render()}
+$('#knob').onclick=()=>pick((pi+1)%P.length);
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{wf=b.dataset.w;document.querySelectorAll('[data-w]').forEach(o=>o.setAttribute('aria-pressed',o==b));$('#rd1').textContent=b.textContent;render()});
+$('#fr').oninput=e=>{fq=+e.target.value;$('#rd2').textContent=fq*50+' Hz';render()};
+function render(){draw($('#c1'),wf,fq+1,tm);draw($('#c2'),P[pi].w,P[pi].f,tm)}
+function loop(t){tm=t/1000;render();if(!rm)requestAnimationFrame(loop)}
+const T=[['AWD-01',"Chairman's Special Category Award",'SAE Electric Two Wheeler Design Challenge','2025','INR 5,000','r'],
+['AWD-02','Best Payload Design','SAE Autonomous Drone Development Challenge','2025','INR 10,000','b'],
+['AWD-03','Academic Topper Award','LICET','2024, 2025','Topper','r'],
+['AWD-04','English Poetry Writing','College culturals','2024, 2023','First Runner-Up (2024), Second Runner-Up (2023)','b']];
+const ds=$('#ds');
+ds.innerHTML=T.map(t=>`<article class="dsc ${t[5]}"><div class="dh"><span class="k">${t[0]}</span><button class="lamp" aria-pressed="false" aria-label="Energize: ${t[1]}"></button></div><h3>${t[1]}</h3><dl><dt>Event</dt><dd>${t[2]}</dd><dt>Year</dt><dd>${t[3]}</dd><dt>Result</dt><dd>${t[4]}</dd></dl></article>`).join('');
+function flip(card,btn,on,attr){card.classList.toggle('on',on);btn.setAttribute(attr,on)}
+ds.querySelectorAll('.lamp').forEach(l=>l.onclick=()=>flip(l.closest('.dsc'),l,!l.closest('.dsc').classList.contains('on'),'aria-pressed'));
+$('#eall').onclick=()=>{const L=[...ds.querySelectorAll('.lamp')],on=L.some(l=>!l.closest('.dsc').classList.contains('on'));L.forEach(l=>flip(l.closest('.dsc'),l,on,'aria-pressed'))};
+const L=[['tx','> TX  User-Side Automation in Demand Response Management: An IoT-Integrated Smart Energy Control System'],['rx','< RX  ACK  ICIATI 5.0, KCG College, Chennai (2026)'],['tx','> TX  A Review on Advancements in Retinal Imaging and Analysis'],['rx','< RX  ACK  ISVTEC Conference, LICET, Chennai (2025)'],['tx cur','> READY']];
+const tp=$('#tp');let ti;
+function run(){clearInterval(ti);tp.innerHTML=L.map(l=>`<span class="${l[0]}"></span>`).join('\n');const sp=[...tp.children];
+ if(rm){sp.forEach((e,k)=>e.textContent=L[k][1]);return}
+ let i=0,j=0;ti=setInterval(()=>{if(i>=L.length){clearInterval(ti);return}j+=2;sp[i].textContent=L[i][1].slice(0,j);if(j>=L[i][1].length){i++;j=0}},14)}
+$('#rp').onclick=run;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){run();o.disconnect()}},{threshold:.3}).observe(tp.parentElement);
+const R=[['CB1','2026','President, SHE Forum','Women Welfare Committee, LICET','Led the committee in planning and running awareness, well-being and student-support events across the academic year, working with external experts and college authorities.'],
+['CB2','2024 to 2025','Professional Service Director','Rotaract Club of LICET',"Headed the club's professional-service avenue, planning activities that supported career and skill development for members and the community."],
+['CB3','2025','Vice Captain, Team Phoenix','SAE Autonomous Drone Development Challenge','Served on the electrical team while overseeing the mechanical, software and electrical teams, coordinating tasks across sub-teams to keep the drone build on track.'],
+['CB4','2025 to present','Data Management and Graphics Head','Make a Difference Club',"Manage data records and design graphics for the club's activities."]];
+const pn=$('#pn');
+pn.innerHTML=R.map(r=>`<article class="brk"><div class="rw"><button class="sw" role="switch" aria-checked="false" aria-label="Energize: ${r[2]}"><i></i></button><div><span class="k">${r[0]} | ${r[1]}</span><h3>${r[2]}</h3><small>${r[3]}</small></div></div><p class="bd">${r[4]}</p></article>`).join('');
+const sws=[...pn.querySelectorAll('.sw')];
+sws.forEach(b=>b.onclick=()=>flip(b.closest('.brk'),b,b.getAttribute('aria-checked')!='true','aria-checked'));
+$('#mall').onclick=()=>{const on=sws.some(b=>b.getAttribute('aria-checked')!='true');sws.forEach(b=>flip(b.closest('.brk'),b,on,'aria-checked'))};
+flip(sws[0].closest('.brk'),sws[0],true,'aria-checked');
+const ids=['top','about','projects','work','skills','trophies','papers','leadership','contact'],nm=['Bench','About','Projects','Experience','Skills','Trophies','Papers','Leadership','Contact'];
+const secs=ids.map(i=>document.getElementById(i)),rail=$('#rail'),links=[...rail.querySelectorAll('a')],now=$('#now'),srm=$('#srm'),menu=$('#menu');
+const shut=()=>{menu.parentNode.classList.remove('open');menu.setAttribute('aria-expanded','false')};
+menu.onclick=()=>menu.setAttribute('aria-expanded',menu.parentNode.classList.toggle('open'));
+rail.addEventListener('click',shut);addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+let cur=-1;
+function navTick(){const y=scrollY+innerHeight*.35,L=ids.length-1;let i=0;while(i<L&&y>=secs[i+1].offsetTop)i++;
+ if(i===cur)return;cur=i;srm.dataset.ph=i%3;$('#rot').style.transform='rotate('+i*30+'deg)';
+ links.forEach((l,k)=>l.classList.toggle('on',k==i));now.textContent=nm[i]}
+const dev=$('.dev');let tk=0;
+function tick(){tk=0;navTick();const y=scrollY;
+ if(!rm){ if(y<1200)dev.style.transform='translateY('+(-y*.12)+'px) rotate('+(y*.008)+'deg)'}}
+addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(tick)},{passive:true});
+document.documentElement.classList.add('js');
+const grid='.stats,.trace,.cardsg,.bench',io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');setTimeout(()=>e.target.classList.add('done'),1200);io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.band .wrap').forEach(w=>{const it=[];[...w.children].forEach(c=>c.matches(grid)?it.push(...c.children):it.push(c));it.forEach((e,k)=>{e.classList.add('rv');e.style.setProperty('--i',k%4);io.observe(e)})});
+const wp=$('#wp'),wt=$('#wt');let busy=false;
+function go(id){if(busy)return;busy=true;const k=ids.indexOf(id),c=[['var(--R)','#fff'],['var(--B)','#fff'],['var(--Y)','#111']][k%3];
+ wp.style.backgroundColor=c[0];wt.style.color=c[1];wt.textContent=nm[k].toUpperCase();
+ wp.animate([{transform:'translateX(-101%)'},{transform:'translateX(0)'}],{duration:300,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished
+ .then(()=>{scrollTo({top:secs[k].offsetTop,behavior:'instant'});tick();return wp.animate([{transform:'translateX(0)'},{transform:'translateX(101%)'}],{duration:340,delay:140,easing:'cubic-bezier(.7,0,.2,1)',fill:'forwards'}).finished})
+ .then(()=>{wp.getAnimations().forEach(a=>a.cancel());busy=false;try{history.replaceState(null,'','#'+id)}catch(_){}})}
+links.forEach((l,k)=>l.onclick=e=>{if(rm)return;e.preventDefault();go(ids[k])});
+addEventListener('resize',navTick);navTick();
+addEventListener('resize',render);
+$('#rd2').textContent=fq*50+' Hz';pick(0);requestAnimationFrame(loop);
+</script>
+</body></html>
